@@ -4,7 +4,7 @@ Code for the paper **"Predicting Cell Movement for Low-Frame-Rate Tracking"**.
 
 Cell linking is a key step in cell tracking, where cells identified in one observation are linked to corresponding cells in the next. Under low-frame-rate imaging, increased cell displacement between observations makes cell linking more difficult. This repository predicts the movement direction of cells from image patches and incorporates the predicted direction into a Linear Assignment Problem (LAP)-based linking method.
 
-![Overview](assets/graphical_abstract.png)
+![Overview](graphical_abstract.png)
 
 ## Code overview
 

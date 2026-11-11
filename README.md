@@ -2,7 +2,7 @@
 
 Cell linking is a key step in cell tracking, where cells identified in one observation are linked to corresponding cells in the next. Under low-frame-rate imaging, increased cell displacement between observations makes cell linking more difficult. This repository predicts the movement direction of cells from image patches and incorporates the predicted direction into a Linear Assignment Problem (LAP)-based linking method.
 
-![Overview](graphical_abstract.png)
+![Overview](graphic.png)
 
 ## Code overview
 

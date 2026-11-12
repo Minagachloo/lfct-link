@@ -225,16 +225,16 @@ def prediction_csv(cfg, gap, test_sequences, preds, output, path):
     out.sort_values(['sequence', 'track_id', 'frame_t']).to_csv(path, index=False)
 
 
-def settings(cfg, architecture, gap):
+def settings(cfg, architecture, output):
     tcfg = {k: v for k, v in cfg['training'].items() if k != 'architecture_settings'}
     tcfg.update(cfg['training'].get('architecture_settings', {}).get(architecture, {}))
     if isinstance(tcfg['pool_size'], dict):
-        tcfg['pool_size'] = tcfg['pool_size'][gap]
+        tcfg['pool_size'] = tcfg['pool_size'][output]
     return tcfg
 
 
 def train_one(cfg, gap, architecture, output, input_config, plan, save_dir):
-    tcfg = settings(cfg, architecture, gap)
+    tcfg = settings(cfg, architecture, output)
     set_seed(tcfg['seed'])
     device = torch.device('cuda' if torch.cuda.is_available() else 'cpu')
     layout = ARCHITECTURES[architecture][0]

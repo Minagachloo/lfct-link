@@ -28,9 +28,9 @@ cd lfct-link
 pip install -r requirements.txt
 ```
 
-## Data
+## Dataset
 
-The code uses the [Low-Frame-Rate Cell Tracking (LFCT) dataset](https://davislab.github.io/LFCT-dataset/). Set `data_root` in `config.yaml` to a folder with this layout:
+The code uses the [Low-Frame-Rate Cell Tracking (LFCT) dataset](https://davislab.github.io/LFCT-dataset/). Download the dataset and set `data_root` in `config.yaml` to a folder with this layout:
 
 ```
 data_root/
@@ -38,21 +38,49 @@ data_root/
 └── Seque/<cell line>/<magnification>/FLD_<n>/
 ```
 
-## Usage
-
-All settings are in `config.yaml`. The pipeline is run with `run.py`:
+Then prepare the ground truth, lineage trees, and image patches for each temporal gap:
 
 ```bash
 python run.py --config config.yaml --steps lineage ground_truth patches
+```
+
+## Pretrained models
+
+The pretrained models used in the paper are available on Zenodo (link will be added). There is one model for each temporal gap, cell line, and fold of the three-fold cross-validation, so each sequence is predicted by the model that did not see it during training. Download the models and place them in the `pretrained/` folder with this layout:
+
+```
+pretrained/
+└── <gap>/<class or angle>/<architecture>/<cell line>/<fold>/<input>/best_model.pth
+```
+
+## Running the pretrained models
+
+After preparing the dataset, predict the movement direction with the pretrained models, then run the linking:
+
+```bash
+python run.py --config config.yaml --steps predict
+python run.py --config config.yaml --steps lap_data link comparison
+```
+
+## Training the models
+
+After preparing the dataset, train the models with the same settings and three-fold cross-validation used in the paper, then run the linking:
+
+```bash
 python run.py --config config.yaml --steps train
 python run.py --config config.yaml --steps lap_data link comparison
 ```
+
+All training settings are in `config.yaml`.
+
+## Steps
 
 | Step | Description |
 |---|---|
 | `lineage` | Ground truth and lineage trees for each temporal gap |
 | `ground_truth` | Movement direction, angle, and displacement of each cell |
 | `patches` | Image patches for movement-direction prediction |
+| `predict` | Prediction export with the pretrained models |
 | `train` | Model training, evaluation, and prediction export |
 | `lap_data` | Linking input from the predictions and lineage trees |
 | `link` | Distance-only LAP and the four displacement approaches |
@@ -63,7 +91,7 @@ python run.py --config config.yaml --steps lap_data link comparison
 - **`run.py`** — Runs the pipeline steps.
 - **`config.yaml`** — Data paths, cell lines, temporal gaps, training, and linking settings.
 - **`lfct_link/preprocessing/`** — Ground truth, lineage trees, and image patches.
-- **`lfct_link/training/`** — Datasets, models, losses, metrics, and training.
+- **`lfct_link/training/`** — Datasets, models, losses, metrics, training, and prediction with the pretrained models.
 - **`lfct_link/linking/`** — Linking input, LAP approaches, and comparison.
 
 ## Citation
@@ -98,4 +126,3 @@ If you use the LFCT dataset or build on our work on low-frame-rate cell tracking
   year      = {2025}
 }
 ```
-

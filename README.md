@@ -46,7 +46,7 @@ python run.py --config config.yaml --steps lineage ground_truth patches
 
 ## Pretrained models
 
-The pretrained models used in the paper are available on Zenodo (link will be added). There is one model for each temporal gap, cell line, and fold of the three-fold cross-validation, so each sequence is predicted by the model that did not see it during training. Download the models and place them in the `pretrained/` folder with this layout:
+The pretrained models used in the paper are available on Zenodo (https://doi.org/10.5281/zenodo.24201509). There is one model for each temporal gap, cell line, and fold of the three-fold cross-validation, so each sequence is predicted by the model that did not see it during training. Download the models and place them in the `pretrained/` folder with this layout:
 
 ```
 pretrained/
